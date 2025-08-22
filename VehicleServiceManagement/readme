@@ -1,0 +1,174 @@
+Project Structure
+Copy
+Edit
+VehicleServiceManagement/
+├── backend/     ← Spring Boot backend
+├── frontend/    ← React frontend
+📘 Complete Project Documentation
+🛠 How to Run the Project
+🚀 Prerequisites
+Backend:
+
+Java 17+
+
+Maven 3.6+
+
+Frontend:
+
+Node.js 16+
+
+npm or yarn
+
+▶️ Running Backend (Spring Boot)
+Navigate to the backend directory:
+
+bash
+Copy
+Edit
+cd VehicleServiceManagement/backend
+Build the project using Maven:
+
+bash
+Copy
+Edit
+mvn clean install
+Run the backend:
+
+bash
+Copy
+Edit
+mvn spring-boot:run
+Backend will run at: http://localhost:8080
+
+▶️ Running Frontend (React)
+Navigate to the frontend directory:
+
+bash
+Copy
+Edit
+cd VehicleServiceManagement/frontend
+Install dependencies:
+
+bash
+Copy
+Edit
+npm install
+Run the frontend:
+
+bash
+Copy
+Edit
+npm run dev
+Frontend will run at: http://localhost:5173
+
+📦 Dependencies Used
+🔧 Backend (Spring Boot)
+Spring Web
+
+Spring Data JPA
+
+Spring Boot DevTools
+
+H2 Database (or use MySQL/PostgreSQL if configured)
+
+Lombok
+
+Jackson
+
+CORS Config (manually coded)
+
+🔧 Frontend (React + Vite)
+React
+
+React Router DOM
+
+Axios
+
+Bootstrap
+
+Vite
+
+ESLint
+
+📌 Functionalities
+👤 Authentication & Authorization
+Login for Admin and Adviser (with session-based access)
+
+👨‍🔧 Admin Portal
+View / Add / Edit / Delete Customers
+
+View / Add / Edit / Delete Work Items
+
+View / Add / Edit / Delete Users (Advisers)
+
+View / Delete Invoices
+
+View Service Records
+
+🛠 Service Adviser Portal
+View assigned service records
+
+Add/Update status
+
+Finalize billing (select work items, quantity, total cost)
+
+Submit bill
+
+🌐 API Endpoints Summary
+🔐 Auth
+Method	Endpoint	Description
+POST	/login	Login with credentials
+
+👥 Users
+Method	Endpoint	Description
+GET	/users	List all advisers
+POST	/users	Add a new adviser
+PUT	/users/{id}	Update adviser
+DELETE	/users/{id}	Delete adviser
+
+🚗 Customers
+Method	Endpoint	Description
+GET	/customers	List customers
+POST	/customers	Add customer
+PUT	/customers/{id}	Update customer
+DELETE	/customers/{id}	Delete customer
+
+🧰 Work Items
+Method	Endpoint	Description
+GET	/work-items	List work items
+POST	/work-items	Add work item
+PUT	/work-items/{id}	Edit work item
+DELETE	/work-items/{id}	Delete work item
+
+📄 Invoices / Bills
+Method	Endpoint	Description
+GET	/bills	List all generated bills
+POST	/bills	Submit bill
+
+🧾 Service Records
+Method	Endpoint	Description
+GET	/service-records	List all service records
+POST	/service-records	Add new service record
+PUT	/service-records/{id}	Update status or assign adviser
+DELETE	/service-records/{id}	Delete record
+
+📁 Database Tables Summary
+users – adviser login credentials and role
+
+customers – vehicle owner details
+
+work_items – available repair or service items
+
+service_records – service task assignments
+
+bills – finalized invoice with itemized costs
+
+📸 UI Highlights
+Admin sidebar: Navigation to all features
+
+Modal popups: Add/Edit forms
+
+Conditional access: Portal rendering by user type
+
+Dynamic bill calculator for advisers
+
