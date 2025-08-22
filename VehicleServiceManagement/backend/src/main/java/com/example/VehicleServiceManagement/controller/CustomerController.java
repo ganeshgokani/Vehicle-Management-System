@@ -1,7 +1,7 @@
 package com.example.VehicleServiceManagement.controller;
 
 import com.example.VehicleServiceManagement.Entity.Customer;
-import com.example.VehicleServiceManagement.Repository.CustomerRepository;
+import com.example.VehicleServiceManagement.service.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,37 +13,30 @@ import java.util.List;
 public class CustomerController {
 
     @Autowired
-    private CustomerRepository customerRepository;
+    private CustomerService customerService;
 
     @GetMapping
     public List<Customer> getAllCustomers() {
-        return customerRepository.findAll();
+        return customerService.getAllCustomers();
     }
 
     @PostMapping
     public Customer createCustomer(@RequestBody Customer customer) {
-        return customerRepository.save(customer);
+        return customerService.createCustomer(customer);
     }
 
     @GetMapping("/{id}")
     public Customer getCustomerById(@PathVariable int id) {
-        return customerRepository.findById(id).orElse(null);
+        return customerService.getCustomerById(id);
     }
 
     @PutMapping("/{id}")
     public Customer updateCustomer(@PathVariable int id, @RequestBody Customer updated) {
-        return customerRepository.findById(id).map(customer -> {
-            customer.setName(updated.getName());
-            customer.setEmail(updated.getEmail());
-            customer.setPhone(updated.getPhone());
-            customer.setAddress(updated.getAddress());
-            customer.setVehicleNumber(updated.getVehicleNumber());
-            return customerRepository.save(customer);
-        }).orElse(null);
+        return customerService.updateCustomer(id, updated);
     }
 
     @DeleteMapping("/{id}")
     public void deleteCustomer(@PathVariable int id) {
-        customerRepository.deleteById(id);
+        customerService.deleteCustomer(id);
     }
 }
